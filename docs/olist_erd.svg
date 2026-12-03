@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1000" viewBox="0 0 1680 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Olist E-Commerce logical ER diagram</title>
+  <desc id="desc">Logical relationships between the nine Olist source tables, based on data integrity checks.</desc>
+  <style>
+    .title { font: 700 28px Arial, sans-serif; fill: #102a43; }
+    .subtitle { font: 14px Arial, sans-serif; fill: #486581; }
+    .node { fill: #ffffff; stroke: #2f80ed; stroke-width: 2; rx: 8; }
+    .head { fill: #eaf3ff; }
+    .name { font: 700 15px Arial, sans-serif; fill: #102a43; }
+    .field { font: 13px Arial, sans-serif; fill: #334e68; }
+    .key { font: 700 13px Arial, sans-serif; fill: #1d5fa7; }
+    .line { stroke: #4a6785; stroke-width: 2.4; fill: none; }
+    .lookup { stroke: #8796a5; stroke-width: 2; stroke-dasharray: 7 6; fill: none; }
+    .card { font: 700 14px Arial, sans-serif; fill: #243b53; }
+    .note { font: 12px Arial, sans-serif; fill: #627d98; }
+    .legend { font: 13px Arial, sans-serif; fill: #334e68; }
+  </style>
+
+  <rect width="1680" height="1000" fill="#f7fafc"/>
+  <text x="60" y="58" class="title">Olist E-Commerce — Logical ER Diagram</text>
+  <text x="60" y="84" class="subtitle">Validated against the loaded PostgreSQL source tables</text>
+
+  <!-- Relationships: drawn before nodes so lines remain behind tables. -->
+  <path class="line" d="M310 435 H405"/>
+  <text class="card" x="325" y="426">1</text><text class="card" x="385" y="426">1</text>
+
+  <path class="line" d="M660 405 H790"/>
+  <text class="card" x="675" y="396">1</text><text class="card" x="770" y="396">M</text>
+
+  <path class="line" d="M532 495 V650"/>
+  <text class="card" x="542" y="520">1</text><text class="card" x="542" y="640">M</text>
+
+  <path class="line" d="M650 495 V650 H740"/>
+  <text class="card" x="660" y="520">1</text><text class="card" x="720" y="640">M</text>
+
+  <path class="line" d="M910 210 V315"/>
+  <text class="card" x="920" y="230">1</text><text class="card" x="920" y="302">M</text>
+
+  <path class="line" d="M1030 425 H1130"/>
+  <text class="card" x="1045" y="416">M</text><text class="card" x="1110" y="416">1</text>
+
+  <path class="line" d="M1380 405 H1425"/>
+  <text class="card" x="1390" y="396">M</text><text class="card" x="1410" y="396">1</text>
+
+  <!-- Non-strict geographic lookup lines. -->
+  <path class="lookup" d="M310 185 C380 190, 420 300, 430 350"/>
+  <path class="lookup" d="M310 125 H790"/>
+  <text class="note" x="430" y="145">ZIP-prefix lookup (non-unique)</text>
+
+  <!-- geolocation -->
+  <g transform="translate(70 105)">
+    <rect class="node" width="240" height="110"/>
+    <rect class="head" width="240" height="34" rx="8"/>
+    <text class="name" x="14" y="22">olist_geolocation_dataset</text>
+    <text class="field" x="14" y="57">geolocation_zip_code_prefix</text>
+    <text class="field" x="14" y="78">latitude, longitude, city, state</text>
+  </g>
+
+  <!-- sellers -->
+  <g transform="translate(790 85)">
+    <rect class="node" width="240" height="125"/>
+    <rect class="head" width="240" height="34" rx="8"/>
+    <text class="name" x="14" y="22">olist_sellers_dataset</text>
+    <text class="key" x="14" y="57">PK  seller_id</text>
+    <text class="field" x="14" y="78">seller_zip_code_prefix</text>
+    <text class="field" x="14" y="99">seller_city, seller_state</text>
+  </g>
+
+  <!-- customers -->
+  <g transform="translate(70 350)">
+    <rect class="node" width="240" height="160"/>
+    <rect class="head" width="240" height="34" rx="8"/>
+    <text class="name" x="14" y="22">olist_customers_dataset</text>
+    <text class="key" x="14" y="57">PK  customer_id</text>
+    <text class="field" x="14" y="78">customer_unique_id</text>
+    <text class="field" x="14" y="99">customer_zip_code_prefix</text>
+    <text class="field" x="14" y="120">customer_city, customer_state</text>
+  </g>
+
+  <!-- orders -->
+  <g transform="translate(405 315)">
+    <rect class="node" width="255" height="205"/>
+    <rect class="head" width="255" height="34" rx="8"/>
+    <text class="name" x="14" y="22">olist_orders_dataset</text>
+    <text class="key" x="14" y="57">PK  order_id</text>
+    <text class="key" x="14" y="78">FK  customer_id</text>
+    <text class="field" x="14" y="99">order_status</text>
+    <text class="field" x="14" y="120">order_purchase_timestamp</text>
+    <text class="field" x="14" y="141">approval and delivery timestamps</text>
+    <text class="field" x="14" y="162">estimated_delivery_date</text>
+  </g>
+
+  <!-- order items -->
+  <g transform="translate(790 315)">
+    <rect class="node" width="240" height="205"/>
+    <rect class="head" width="240" height="34" rx="8"/>
+    <text class="name" x="14" y="22">olist_order_items_dataset</text>
+    <text class="key" x="14" y="57">FK  order_id</text>
+    <text class="field" x="14" y="78">order_item_id</text>
+    <text class="key" x="14" y="99">FK  product_id</text>
+    <text class="key" x="14" y="120">FK  seller_id</text>
+    <text class="field" x="14" y="141">shipping_limit_date</text>
+    <text class="field" x="14" y="162">price, freight_value</text>
+  </g>
+
+  <!-- products -->
+  <g transform="translate(1130 315)">
+    <rect class="node" width="250" height="205"/>
+    <rect class="head" width="250" height="34" rx="8"/>
+    <text class="name" x="14" y="22">olist_products_dataset</text>
+    <text class="key" x="14" y="57">PK  product_id</text>
+    <text class="key" x="14" y="78">FK* product_category_name</text>
+    <text class="field" x="14" y="99">name and description length</text>
+    <text class="field" x="14" y="120">photos_qty, weight, dimensions</text>
+    <text class="note" x="14" y="166">* category is incomplete for some products</text>
+  </g>
+
+  <!-- category translation -->
+  <g transform="translate(1425 350)">
+    <rect class="node" width="220" height="115"/>
+    <rect class="head" width="220" height="34" rx="8"/>
+    <text class="name" x="14" y="22">category_translation</text>
+    <text class="key" x="14" y="57">PK  product_category_name</text>
+    <text class="field" x="14" y="78">product_category_name_english</text>
+  </g>
+
+  <!-- payments -->
+  <g transform="translate(430 650)">
+    <rect class="node" width="230" height="145"/>
+    <rect class="head" width="230" height="34" rx="8"/>
+    <text class="name" x="14" y="22">olist_order_payments_dataset</text>
+    <text class="key" x="14" y="57">FK  order_id</text>
+    <text class="field" x="14" y="78">payment_sequential, payment_type</text>
+    <text class="field" x="14" y="99">payment_installments, value</text>
+  </g>
+
+  <!-- reviews -->
+  <g transform="translate(740 650)">
+    <rect class="node" width="255" height="165"/>
+    <rect class="head" width="255" height="34" rx="8"/>
+    <text class="name" x="14" y="22">olist_order_reviews_dataset</text>
+    <text class="key" x="14" y="57">review_id</text>
+    <text class="key" x="14" y="78">FK  order_id</text>
+    <text class="field" x="14" y="99">review_score</text>
+    <text class="field" x="14" y="120">review comments and timestamps</text>
+  </g>
+
+  <!-- Footer legend -->
+  <line class="line" x1="70" y1="895" x2="115" y2="895"/>
+  <text class="legend" x="125" y="900">Validated logical relationship</text>
+  <line class="lookup" x1="405" y1="895" x2="450" y2="895"/>
+  <text class="legend" x="460" y="900">Non-strict ZIP-prefix lookup; do not use as a direct FK join</text>
+  <text class="note" x="70" y="940">Cardinality labels: 1 = one record; M = many records. Diagram reflects source data checks performed in SQL.</text>
+</svg>
