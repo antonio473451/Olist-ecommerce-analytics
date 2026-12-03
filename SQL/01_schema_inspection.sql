@@ -1,11 +1,4 @@
-SELECT
-    table_name,
-    ordinal_position,
-    column_name,
-    data_type,
-    is_nullable
-FROM information_schema.columns
-WHERE table_schema = 'public'
-ORDER BY
-    table_name,
-    ordinal_position;
+-- Check the number of rows in order_items table
+
+SELECT COUNT(*)
+FROM olist_order_items_dataset;
